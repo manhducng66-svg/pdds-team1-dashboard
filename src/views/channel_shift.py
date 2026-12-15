@@ -72,10 +72,9 @@ def make_figure(table, p):
         fig.add_vline(x=launch, line=dict(color=INK, dash="dot", width=1))
         fig.add_annotation(x=launch, y=1, yref="paper", text="Festival opens", showarrow=False,
                            xanchor="right", xshift=-4, yanchor="top", font=dict(color=MUTED, size=11))
-    fig.update_yaxes(title="Bets per day", rangemode="tozero")
+    fig.update_yaxes(rangemode="tozero")
     # Fix the date range to the data; otherwise Plotly widens it to fit the labels (bad on phones).
     fig.update_xaxes(tickformat="%d %b", range=[table.index[0], table.index[-1]])
-    fig.update_layout(hovermode="x unified")
-    fig = finish(fig)
+    fig = finish(fig, unit="Bets per day", crosshair=True)
     fig.update_layout(margin=dict(r=72))              # room for the channel names
     return fig

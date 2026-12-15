@@ -88,7 +88,7 @@ def make_figure(bets, p):
                 dot_sizes[i] = 13
     fig.add_trace(go.Scatter(x=weekly["week_start"], y=weekly["revenue"], mode="lines+markers",
                              line=dict(color=INK, width=2.5),
-                             fill="tozeroy", fillgradient=soft_fill(REVIEW_COLOR),  # soft area under the line
+                             fill="tozeroy", fillgradient=soft_fill(INK, 0.10),  # soft grey area under the line (blue is kept for the review period)
                              marker=dict(size=dot_sizes, color=dot_colors,
                                          line=dict(color="white", width=1.5)),     # white ring on each dot
                              hovertemplate="Week of %{x|%d %b}<br>%{y:,.0f} credits<extra></extra>"))
@@ -101,6 +101,6 @@ def make_figure(bets, p):
     fig.add_vrect(x0=p["start"], x1=p["end"] + pd.Timedelta(days=1),
                   fillcolor=REVIEW_COLOR, opacity=0.1, line_width=0, layer="below",
                   annotation_text="Review", annotation_position="top left", annotation_font=font)
-    fig.update_yaxes(title="Credits per week", rangemode="tozero", tickformat=",.0f")
+    fig.update_yaxes(rangemode="tozero")
     fig.update_xaxes(tickformat="%d %b")
-    return finish(fig)
+    return finish(fig, unit="Credits per week", crosshair=True)

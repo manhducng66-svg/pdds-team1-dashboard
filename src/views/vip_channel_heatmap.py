@@ -10,7 +10,7 @@ Clicking a cell selects that VIP segment for the whole dashboard.
 import plotly.graph_objects as go
 
 from src.periods import filter_dates
-from src.style import FALL_COLOR, INK, PAPER, REVIEW_COLOR, finish, fmt_credits, no_data_figure
+from src.style import FALL_COLOR, FALL_TINT, INK, PAPER, REVIEW_COLOR, RISE_TINT, finish, fmt_credits, no_data_figure
 
 
 def revenue_grid(bets, vip_names, channel_names, start, end):
@@ -44,8 +44,8 @@ def make_figure(change, selected_vip_name):
     fig = go.Figure(go.Heatmap(
         z=change.values, x=list(change.columns), y=list(change.index),
         text=labels, texttemplate="%{text}",
-        colorscale=[[0, FALL_COLOR], [0.25, "#E6B2AE"], [0.5, PAPER],
-                    [0.75, "#A9C4DE"], [1, REVIEW_COLOR]], zmin=-limit, zmax=limit,
+        colorscale=[[0, FALL_COLOR], [0.25, FALL_TINT], [0.5, PAPER],
+                    [0.75, RISE_TINT], [1, REVIEW_COLOR]], zmin=-limit, zmax=limit,
         showscale=False,                     # every cell is labelled, so no colour scale needed
         xgap=4, ygap=4,                      # gaps between the cells, like tiles
         hovertemplate="%{y} in %{x}<br>Change: %{z:,.0f} credits<extra></extra>"))

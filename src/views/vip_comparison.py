@@ -53,6 +53,5 @@ def make_figure(table, selected_vip):
                            bgcolor="white", borderpad=3,        # small white tag behind the %
                            opacity=fade)                          # faded like its bars
     fig.update_layout(barmode="group")
-    fig.update_yaxes(title="Credits", tickformat=",.0f")
     fig.update_xaxes(title="VIP level (0 = lowest, 4 = highest)")
-    return finish(fig, legend=True)
+    return finish(fig, legend=True, unit="Credits")
