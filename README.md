@@ -38,11 +38,24 @@ Run the technical tests (21 checks against independent SQL):
 python -m pytest -q
 ```
 
+## Put it on GitHub
+
+This folder is already a git repository with a first commit. Create an empty repository on
+GitHub (no README, no .gitignore), then from this folder:
+
+```bash
+git remote add origin https://github.com/<user>/<repo>.git
+git push -u origin main
+```
+
+If the repository is private, add the TAs and the instructor as collaborators.
+
 ## Deploy on Render
 
-New > Web Service > connect the GitHub repository. Render reads `render.yaml`:
-build `pip install -r requirements.txt`, start `gunicorn app:server`.
+Sign in to render.com with GitHub, then New > Blueprint > pick the repository.
+Render reads `render.yaml`: build `pip install -r requirements.txt`, start `gunicorn app:server`.
 The free plan sleeps when idle; the first request can take about a minute.
+Keep the service running until grades are released.
 
 ## Data
 
