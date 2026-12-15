@@ -1,5 +1,8 @@
 # Late-November Revenue Review (PDDS 2026, Team 1)
 
+Live dashboard: https://pdds-team1-revenue-review.onrender.com (free plan: the first visit
+after a quiet period can take about a minute) · Code: https://github.com/manhducng66-svg/pdds-team1-dashboard
+
 A Dash dashboard for the **operations team leader** of a fish-shooting game.
 After looking at it, the leader can decide **which VIP segment and which channel to
 investigate first** after revenue fell in late November 2026 (tactical decision,
