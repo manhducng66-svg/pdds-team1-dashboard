@@ -11,8 +11,7 @@ Usual level: the 12 full weeks that end before the previous period starts.
 import pandas as pd
 import plotly.graph_objects as go
 
-from src.style import (FALL_COLOR, INK, MUTED, PREVIOUS_COLOR, REVIEW_COLOR, finish, no_data_figure,
-                       soft_fill)
+from src.style import FALL_COLOR, INK, MUTED, PREVIOUS_COLOR, REVIEW_COLOR, finish, no_data_figure
 
 USUAL_WEEKS = 12
 
@@ -87,8 +86,7 @@ def make_figure(bets, p):
                 dot_colors[i] = FALL_COLOR               # below the usual range: big red dot
                 dot_sizes[i] = 13
     fig.add_trace(go.Scatter(x=weekly["week_start"], y=weekly["revenue"], mode="lines+markers",
-                             line=dict(color=INK, width=2.5),
-                             fill="tozeroy", fillgradient=soft_fill(INK, 0.10),  # soft grey area under the line (blue is kept for the review period)
+                             line=dict(color=INK, width=2.5),   # no area fill: the grey band and shading are enough
                              marker=dict(size=dot_sizes, color=dot_colors,
                                          line=dict(color="white", width=1.5)),     # white ring on each dot
                              hovertemplate="Week of %{x|%d %b}<br>%{y:,.0f} credits<extra></extra>"))
@@ -102,5 +100,7 @@ def make_figure(bets, p):
                   fillcolor=REVIEW_COLOR, opacity=0.1, line_width=0, layer="below",
                   annotation_text="Review", annotation_position="top left", annotation_font=font)
     fig.update_yaxes(rangemode="tozero")
-    fig.update_xaxes(tickformat="%d %b")
+    # Fix the date range: from just before the first week to the end of the review period.
+    fig.update_xaxes(tickformat="%d %b", range=[weekly["week_start"].min() - pd.Timedelta(days=4),
+                                                 p["end"] + pd.Timedelta(days=1)])
     return finish(fig, unit="Credits per week", crosshair=True)

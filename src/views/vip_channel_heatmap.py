@@ -55,7 +55,7 @@ def make_figure(change, selected_vip_name):
         fig.add_shape(type="rect", x0=-0.56, x1=len(change.columns) - 0.44, y0=row - 0.56,
                       y1=row + 0.56, line=dict(color=INK, width=2))
     fig.update_yaxes(autorange="reversed")      # VIP0 at the top
-    fig = finish(fig)
+    fig = finish(fig, unit="Change in credits (review minus previous)")
     fig.update_xaxes(showline=False, ticks="")  # the cells need no baseline
     fig.update_yaxes(showgrid=False)
     return fig
