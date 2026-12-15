@@ -1,0 +1,334 @@
+/* Page look for the dashboard. Dash loads every .css file in assets/ automatically.
+
+   Style: neumorphism ("soft UI"). Panels are the same blue-grey as the page and look
+   pressed out of it: each one has a light shadow on the top-left and a dark shadow on the
+   bottom-right, as if lit from the top-left. Things you type or pick in (date, dropdown)
+   and the three headline numbers are pressed *in* instead (inset shadows).
+   The photo of a school of fish (assets/fish.jpg) appears only in the title band.
+
+   Rules that keep it readable (soft UI is easy to make low-contrast, so we are strict):
+   - Dark ink text on blue-grey (contrast above 11:1); white text on the dark title band.
+   - Notes, blue and red text are darkened so they stay above 4.5:1 on the blue-grey.
+   - One accent with one meaning: steel blue = the review period (and "rose").
+     Soft red = fell. Green = the new Festival channel. Everything else is ink and grey.
+     The palette was checked for colour-blind readers (blue vs red); tones taken from neumorphism palettes on Pinterest.
+   - The short answer comes first, the charts below it are the evidence.
+   - One spacing scale (4, 8, 12, 16, 24, 32 px) and one radius (22 px; 12 px for inputs). */
+
+:root {
+  --ink: #1f2a3a;
+  --ink-2: #2e3b4e;          /* secondary text */
+  --muted: #4a5868;          /* notes and labels, about 6:1 on the blue-grey */
+  --line: rgba(31, 42, 58, 0.1);
+  --page: #e4e9f0;           /* cool blue-grey: page AND panels use this one colour */
+  --panel: var(--page);
+  --accent: #2f6a9e;         /* steel blue = review period */
+  --fall: #af3d38;           /* soft red = fell */
+  --radius: 22px;
+
+  /* the two soft-UI shadows: light from the top-left, shade to the bottom-right */
+  --light: #ffffff;
+  --shade: #bcc5d2;
+  --raised: 10px 10px 22px var(--shade), -10px -10px 22px var(--light);
+  --raised-sm: 4px 4px 10px var(--shade), -4px -4px 10px var(--light);
+  --pressed: inset 4px 4px 9px var(--shade), inset -4px -4px 9px var(--light);
+
+  --display: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+
+  /* Dash 4 date picker and dropdown read these */
+  --Dash-Text-Primary: var(--ink);
+  --Dash-Text-Strong: var(--ink);
+  --Dash-Text-Weak: var(--muted);
+  --Dash-Text-Disabled: var(--muted);
+  --Dash-Stroke-Weak: var(--line);
+  --Dash-Stroke-Strong: rgba(31, 42, 58, 0.35);
+  --Dash-Fill-Interactive-Strong: var(--accent);
+  --Dash-Fill-Interactive-Weak: #dbe6f1;
+  --Dash-Fill-Primary-Hover: rgba(47, 106, 158, 0.07);
+  --Dash-Fill-Primary-Active: rgba(47, 106, 158, 0.14);
+}
+
+/* ---------- Page ---------- */
+
+body {
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(47, 106, 158, 0.2); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.page { max-width: 1280px; margin: 0 auto; padding: 24px 32px 32px; }
+
+.text-muted { color: var(--muted) !important; }
+
+.kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+/* ---------- Panels ---------- */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.45);   /* thin highlight on the edge */
+  border-radius: var(--radius);
+  box-shadow: var(--raised);
+}
+
+/* ---------- Title band (the only place the photo shows) ---------- */
+
+.masthead {
+  padding: 40px 40px 76px;      /* extra room at the bottom: the control bar overlaps it */
+  border-radius: var(--radius);
+  box-shadow: var(--raised);
+  color: #fff;
+  /* a dark navy wash over the black-and-white photo keeps the white text readable */
+  background:
+    linear-gradient(100deg, rgba(16, 28, 46, 0.9) 0%, rgba(16, 28, 46, 0.72) 55%,
+                    rgba(16, 28, 46, 0.5) 100%),
+    url("fish.jpg") center 40% / cover;
+}
+
+.masthead .kicker { color: rgba(255, 255, 255, 0.8); }
+
+.page-title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0 0 12px;
+}
+
+.page-lede { max-width: 64ch; margin: 0; color: rgba(255, 255, 255, 0.88); }
+.page-lede b { color: #fff; font-weight: 600; }
+
+/* ---------- Controls (raised bar that stays at the top while scrolling) ---------- */
+
+.toolbar {
+  position: sticky;
+  top: 12px;
+  z-index: 100;
+  margin: -48px 24px 0;         /* sits half over the title band */
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 32px;
+  padding: 16px 24px;
+  background: var(--panel);     /* solid, so content scrolling under it stays hidden */
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: var(--radius);
+  /* only the dark shadow: a white glow would show as a halo on the dark photo above */
+  box-shadow: 10px 12px 24px var(--shade);
+}
+
+.control-label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 6px; }
+
+.control-hint { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+/* Once you scroll past the title, assets/toolbar.js adds "is-stuck": the bar keeps only the two
+   inputs, so it covers less of the screen. The labels stay readable for screen readers. */
+.toolbar.is-stuck { padding-block: 10px; }
+.toolbar.is-stuck .control-hint { display: none; }
+.toolbar.is-stuck .control-label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+}
+
+.dash-datepicker-input-wrapper,
+button.dash-dropdown {
+  min-height: 42px;
+  padding-inline: 16px !important;
+  background: var(--page) !important;
+  border: 1px solid rgba(31, 42, 58, 0.08) !important;   /* faint edge so the field is findable */
+  border-radius: 12px !important;
+  box-shadow: var(--pressed);                              /* pressed into the bar */
+  transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+.dash-datepicker-input-wrapper:hover,
+button.dash-dropdown:hover { border-color: rgba(31, 42, 58, 0.3) !important; }
+
+.dash-datepicker-input-wrapper:focus-within,
+button.dash-dropdown:focus-visible {
+  outline: none;
+  border-color: var(--accent) !important;
+  box-shadow: var(--pressed), 0 0 0 3px rgba(47, 106, 158, 0.25);
+}
+
+.dash-datepicker-input,
+.dash-dropdown-trigger { background: transparent !important; border: 0 !important; font: inherit; }
+.dash-datepicker { background: transparent !important; }
+.dash-datepicker > .dash-datepicker-input-wrapper { background: var(--page) !important; }
+
+/* pop-up calendar and dropdown list */
+.dash-datepicker-content,
+.dash-dropdown-content {
+  background: #eef2f6 !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--raised) !important;
+  animation: pop-in 160ms ease-out both;
+}
+@keyframes pop-in { from { opacity: 0; transform: translateY(-4px); } }
+
+.period-warning {
+  margin: 12px 24px 0;
+  padding: 10px 16px;
+  border: 1px solid rgba(183, 121, 31, 0.35);
+  border-radius: 12px;
+  background: #fff4de;
+  color: #5c3d00;
+}
+
+/* ---------- The short answer and the headline numbers ---------- */
+
+.summary {
+  margin-top: 24px;
+  padding: 24px 28px 18px;
+}
+
+.summary-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 8px; }
+.summary-head .kicker { margin: 0; }
+
+/* small tag "All VIP segments (not only VIP3)", only while a VIP is selected */
+.scope-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  box-shadow: var(--raised-sm);
+}
+.scope-badge:empty { display: none; }
+
+.lead {
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2.1vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.35;
+  max-width: 56ch;
+  margin: 0 0 20px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.lead strong { color: var(--ink); font-weight: 600; }
+
+/* the three headline numbers sit in pressed-in wells */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.kpi {
+  padding: 14px 20px 12px;
+  border-radius: 16px;
+  box-shadow: var(--pressed);
+}
+
+.kpi-label { font-size: 0.85rem; color: var(--muted); }
+
+.kpi-value {
+  font-family: var(--display);
+  font-size: 2.3rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin: 4px 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-change { font-size: 0.85rem; color: var(--muted); }
+
+.delta { font-weight: 600; font-variant-numeric: tabular-nums; }
+.delta-down { color: var(--fall); }
+.delta-up { color: var(--accent); }
+.delta-flat { color: var(--ink-2); }
+
+.kpi-note { font-size: 0.8rem; color: var(--muted); margin: 12px 0 0; }
+
+/* ---------- Views ---------- */
+
+.views { margin-top: 0; }
+
+.view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 18px 22px 16px;
+}
+
+.view-label { font-size: 0.78rem; color: var(--muted); margin: 0 0 4px; }
+
+.view-title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  margin: 0 0 12px;
+  min-height: 2.5em;            /* two lines, so charts in one row start at the same height */
+  text-wrap: balance;
+}
+
+/* each chart sits on a lighter "screen" pressed into the panel, like a display in an app;
+   the lighter surface also gives the chart colours more contrast than the blue-grey panel */
+.view-graph {
+  flex: 1;
+  padding: 14px 14px 10px;
+  background: #f1f4f8;
+  border-radius: 16px;
+  box-shadow: var(--pressed);
+  transition: opacity 200ms ease-out;
+}
+
+/* while a callback is working, the chart dims a little: the click was received */
+.view-graph[data-dash-is-loading="true"] { opacity: 0.45; }
+
+.view-note {
+  margin: 12px 2px 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* views 2 and 3 can be clicked: show a hand cursor over the chart */
+.clickable .view-graph .nsewdrag { cursor: pointer !important; }
+
+.page-footer {
+  margin-top: 28px;
+  padding: 0 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.page-footer a { color: var(--accent); text-underline-offset: 2px; }
+
+/* ---------- Small screens and reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+@media (max-width: 767px) {
+  .page { padding: 12px 12px 20px; }
+  .masthead { padding: 24px 20px 60px; }
+  .toolbar { position: static; margin: -40px 8px 0; grid-template-columns: 1fr; gap: 16px; padding: 14px 16px; }
+  .period-warning { margin-inline: 8px; }
+  .summary { padding: 18px 16px 16px; }
+  .kpis { grid-template-columns: 1fr; gap: 12px; }
+  /* smaller shadows on a phone, so they do not spill past the screen edge */
+  :root {
+    --raised: 6px 6px 14px var(--shade), -6px -6px 14px var(--light);
+    --pressed: inset 3px 3px 7px var(--shade), inset -3px -3px 7px var(--light);
+  }
+  .view { padding: 16px 14px 14px; }
+  .view-graph { padding: 10px 8px 6px; }
+  .view-title { min-height: 0; }
+}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Team 1 Project Guide - Late-November Revenue Review</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm 13mm 14mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9pt; line-height: 1.3; color: #1A202C; margin: 0; }
+  h1 { font-size: 16pt; margin: 0 0 2px; }
+  h2 { font-size: 11.5pt; margin: 9px 0 4px; padding-bottom: 2px; border-bottom: 1.5px solid #2D3748; }
+  h3 { font-size: 10pt; margin: 8px 0 3px; }
+  p { margin: 3px 0 5px; }
+  ul, ol { margin: 3px 0 5px; padding-left: 18px; }
+  li { margin-bottom: 1px; }
+  table { border-collapse: collapse; width: 100%; margin: 4px 0 6px; font-size: 8.9pt; }
+  th, td { border: 1px solid #CBD5E0; padding: 3px 5px; vertical-align: top; text-align: left; }
+  th { background: #EDF2F7; }
+  code { font-family: Consolas, monospace; font-size: 8.6pt; background: #F7FAFC; }
+  pre { font-family: Consolas, monospace; font-size: 8.2pt; background: #F7FAFC; border: 1px solid #E2E8F0; padding: 5px 7px; margin: 4px 0; white-space: pre-wrap; }
+  .meta { color: #4A5568; margin-bottom: 4px; }
+  .todo { background: #FEFCBF; border: 1px dashed #D69E2E; padding: 0 3px; }
+  .shot { position: relative; width: 100%; margin: 4px 0 2px; }
+  .shot img { width: 100%; border: 1px solid #CBD5E0; display: block; }
+  .pin { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #C53030; color: #fff;
+         font-weight: 700; font-size: 10pt; text-align: center; line-height: 20px; border: 2px solid #fff;
+         box-shadow: 0 0 0 1px #C53030; }
+  .caption { font-size: 8.4pt; color: #4A5568; margin: 2px 0 6px; }
+  .erd { width: 74%; display: block; margin: 2px auto; }
+  .pk { text-decoration: underline; font-weight: 600; }
+  .fk { font-style: italic; color: #2B6CB0; }
+  .page-break { break-before: page; }
+  .two { display: flex; gap: 12px; } .two > div { flex: 1; }
+</style></head>
+<body>
+
+<h1>Late-November Revenue Review: Project Guide</h1>
+<div class="meta"><b>Team 1</b> - Gary, Jenny, Lucas, Manh &nbsp;|&nbsp; PDDS 2026 &nbsp;|&nbsp;
+Dashboard: <span class="todo">[Render URL]</span> &nbsp;|&nbsp; Code: <span class="todo">[GitHub URL]</span>
+&nbsp;|&nbsp; Video: <span class="todo">[video link, if submitted by link]</span></div>
+
+<h2>1. Purpose and use</h2>
+<p><b>Scenario.</b> A licensed operator runs an online fish-shooting game. Players bet game credits in five
+channels (Main, Event, Premium, Practice and, from 15 November 2026, a new Festival channel). In the second
+half of November revenue fell. <b>Revenue</b> = amount players bet minus amount paid back to them (in the industry: gross gaming revenue, GGR). The operations team can investigate only a few areas at a time.</p>
+<p><b>User and decision.</b> Our user is the <b>operations team leader</b>. After looking at our dashboard, they can
+decide <b>which VIP segment and which channel to investigate first</b>. This is a <b>tactical</b> decision: the
+leader compares segments and channels over the last weeks to direct the team's work for the coming weeks; it
+does not set long-term strategy or handle individual bets.</p>
+
+<table>
+<tr><th style="width:20%">View (owner)</th><th style="width:28%">Question</th><th style="width:10%">Purpose</th><th>Metric (credits unless stated; both period ends included)</th></tr>
+<tr><td>KPI cards (team)</td><td>How much did the headline numbers change?</td><td>Inform</td><td>Revenue, active players (at least one bet), bets in the review period; % change vs the previous period</td></tr>
+<tr><td>1. Weekly trend (Gary)</td><td>Is weekly revenue lower than usual?</td><td>Monitor</td><td>Weekly revenue = SUM(wagering_amount - payout_amount) per full Mon-Sun week; usual range = lowest to highest of the 12 weeks before the previous period</td></tr>
+<tr><td>2. VIP comparison (Jenny)</td><td>Which VIP segment lost the most revenue?</td><td>Compare</td><td>Revenue per segment, previous vs review; % change = 100 x (review - previous) / previous ("n/a" if previous is 0)</td></tr>
+<tr><td>3. VIP x channel heatmap (Manh)</td><td>In which VIP segment and channel did revenue fall most?</td><td>Explore</td><td>Change = review revenue - previous revenue per cell; the 25 cells add up to the change in the Revenue card</td></tr>
+<tr><td>4. Channel lines (Lucas)</td><td>Did players move to the new Festival channel?</td><td>Explore</td><td>Number of bets per day in each channel (no line before a channel opens)</td></tr>
+</table>
+<p>The views follow one story: <i>what happened</i> (KPIs, view 1), <i>who</i> (view 2), <i>where</i> (view 3), and
+<i>why it might have happened</i> (view 4). Each view's title is a headline that states the answer for the current selection
+(for example "VIP3 lost the most revenue: -17.1k credits (-21.3%)") and a short note under each chart explains how to read it.</p>
+
+<h3>Main controls</h3>
+<ul>
+<li><b>Review period</b> (date range): when it changes, the app computes the previous period of equal length and updates every KPI,
+view and headline. A warning appears if the previous period starts before the data (4 Jun).</li>
+<li><b>VIP segment in focus</b> (dropdown, or click a bar in view 2 or a cell in view 3): views 1 and 4 show only that
+segment and views 2-3 highlight it. The "x" clears it. Empty selections show "No data", not zero.</li>
+</ul>
+<div class="two"><div style="flex:0 0 57%"><div class="shot">
+  <img src="build/dashboard.png" alt="Dashboard screenshot">
+  <div class="pin" style="left:0.6%; top:13.2%;">1</div>
+  <div class="pin" style="left:0.6%; top:21.9%;">2</div>
+  <div class="pin" style="left:0.6%; top:39.9%;">3</div>
+  <div class="pin" style="left:94.0%; top:39.9%;">4</div>
+  <div class="pin" style="left:0.6%; top:69.0%;">5</div>
+  <div class="pin" style="left:94.0%; top:69.0%;">6</div>
+</div></div><div>
+<div class="caption" style="font-size:8.8pt;color:#1A202C">Default view: review 16-29 Nov vs previous 2-15 Nov. (1) Controls: period and optional VIP segment. (2) Short answer and headline numbers: revenue -8.1%.
+(3) View 1: weekly revenue 9% below usual; the week of 23 Nov is below the usual range (red point). (4) View 2: VIP3 (-21%) and VIP4 (-20%)
+fell most. (5) View 3: Main fell in every segment while the new Festival channel rose; VIP3 in Main is the largest fall. (6) View 4: Main fell
+from about 560 to 340 bets a day when Festival opened. <b>Reading:</b> investigate VIP3/VIP4 in Main first; part of Main's fall is a move to Festival.</div>
+
+
+</div></div>
+
+<h2>2. Responsibility</h2>
+<table>
+<tr><th style="width:11%">Member</th><th style="width:30%">View and question</th><th style="width:30%">Code location(s)</th><th>Other key team roles</th></tr>
+<tr><td>Gary</td><td>1. Weekly trend - Is weekly revenue lower than usual?</td><td><code>src/views/weekly_trend.py</code>; shared <code>app.py</code></td><td><span class="todo">[e.g. database and ERD]</span></td></tr>
+<tr><td>Jenny</td><td>2. VIP comparison - Which VIP segment lost the most revenue?</td><td><code>src/views/vip_comparison.py</code>; shared <code>src/kpis.py</code></td><td><span class="todo">[e.g. user testing and notes]</span></td></tr>
+<tr><td>Lucas</td><td>4. Channel lines - Did players move to Festival?</td><td><code>src/views/channel_shift.py</code>; shared <code>src/periods.py</code></td><td><span class="todo">[e.g. deployment on Render]</span></td></tr>
+<tr><td>Manh</td><td>3. VIP x channel heatmap - In which segment and channel did revenue fall most?</td><td><code>src/views/vip_channel_heatmap.py</code>; shared <code>src/data.py</code>, <code>tests/</code></td><td><span class="todo">[e.g. integration, testing, guide]</span></td></tr>
+</table>
+
+<h2>3. Data and checks</h2>
+<p><b>Source.</b> <code>data/fishing_game.db</code> (SQLite) is <b>fully synthetic</b> data generated with AI for this coursework; it contains
+no real player records. Amounts are fictional game credits. Period: 4 June - 30 November 2026; 200,000 bets by 5,000 players.
+The data deliberately include a scenario: weekend peaks, a Festival channel opening on 15 November, and lower activity by
+VIP2-VIP4 from 20 November.</p>
+<p><b>Changes to the generated data</b> (<code>data_prep/build_database.py</code>, original kept as <code>data/source/fishing_game_v1.db</code>):
+we removed a randomly assigned "wash player" label and two pre-built views, gave bet times an evening peak instead of
+a perfectly flat 24-hour profile, and re-drew payouts with a constant return rate per fish type. In v1 a payout change from
+20 November overlapped the VIP decline, so a fall in revenue could not be attributed to either, and weekly revenue varied more (standard deviation about 13% of
+the mean, 8 Jun - 15 Nov; about 7% after the change). Daily and weekly bet counts and wagering are unchanged.</p>
+<p><b>Limitations.</b> Synthetic patterns are illustrative and not causal evidence. VIP segment is fixed per player. Revenue is not
+accounting profit (no bonuses or costs). The last data day (Mon 30 Nov) is a partial week and is excluded from weekly views.</p>
+
+<img class="erd" src="build/erd.png" alt="Entity-relationship diagram">
+
+<p><b>Relational schemas</b> (<span class="pk">primary key</span>, <span class="fk">foreign key</span>):</p>
+<ul>
+<li>vip_segments(<span class="pk">vip_id</span>, vip_name)</li>
+<li>players(<span class="pk">player_id</span>, <span class="fk">vip_id</span> &rarr; vip_segments, registration_date)</li>
+<li>channels(<span class="pk">channel_id</span>, channel_name, launch_date)</li>
+<li>fish_types(<span class="pk">fish_id</span>, fish_name)</li>
+<li>wagering_transactions(<span class="pk">bet_id</span>, <span class="fk">player_id</span> &rarr; players, <span class="fk">channel_id</span> &rarr; channels,
+<span class="fk">fish_id</span> &rarr; fish_types, bet_datetime, wagering_amount, payout_amount)</li>
+</ul>
+<p>The structure is in third normal form: each lookup attribute (VIP name, channel name and launch date, fish name) is stored
+once, and every non-key column of a bet depends only on <code>bet_id</code>. fish_types is kept for completeness but no current view uses it.
+A sixth table, <code>dataset_metadata</code> (key, value), only records how the database was built and is not related to the others.</p>
+
+<p><b>How the relationships supply the dashboard.</b> <code>src/data.py</code> runs one SQL query that joins each bet to its player, the
+player's VIP segment and the channel. pandas then filters by date (review and previous periods), groups by week, segment,
+channel or day, and sums. Because each bet matches exactly one player and one channel, the join keeps one row per bet; a test
+checks that the joined row count equals the 200,000 bets.</p>
+<pre>SELECT w.bet_id, w.player_id, date(w.bet_datetime) AS bet_date, w.wagering_amount, w.payout_amount,
+       v.vip_id, v.vip_name, c.channel_name
+FROM wagering_transactions AS w
+JOIN players      AS p ON p.player_id  = w.player_id
+JOIN vip_segments AS v ON v.vip_id     = p.vip_id
+JOIN channels     AS c ON c.channel_id = w.channel_id</pre>
+
+<h3>Displayed-value check (view 3, VIP3 x Main, default periods)</h3>
+<pre>SELECT SUM(w.wagering_amount - w.payout_amount)
+FROM wagering_transactions w JOIN players p ON p.player_id = w.player_id
+JOIN vip_segments v ON v.vip_id = p.vip_id JOIN channels c ON c.channel_id = w.channel_id
+WHERE v.vip_name = 'VIP3' AND c.channel_name = 'Main'
+  AND date(w.bet_datetime) BETWEEN '2026-11-02' AND '2026-11-15';  -- repeat for '2026-11-16' .. '2026-11-29'</pre>
+<table>
+<tr><th>Selection</th><th>Expected value and basis</th><th>Actual dashboard value</th><th>Result</th></tr>
+<tr><td>Review 16-29 Nov; cell VIP3 x Main</td><td>Previous 27,334; review 13,322 (SQL above). Change = 13,322 - 27,334 = <b>-14,012</b></td><td>Cell "-14.0k"; hover "Change: -14,012 credits"; headline "Biggest fall: VIP3 in Main (-14.0k credits)"</td><td>Pass</td></tr>
+</table>
+<p>The same comparison, and 20 other checks (normal, boundary, empty and consistency cases, for example "heatmap cells add up to
+the Revenue card change" and "a one-day period includes the whole day"), run automatically with <code>python -m pytest -q</code> (21 passed on
+<span class="todo">[date of final run]</span>). Each member's own check is in <code>docs/value_checks.md</code>.</p>
+
+<h2>4. Evaluation and iteration</h2>
+<p><b>Method.</b> Two people outside the team (<span class="todo">[who, e.g. classmates from Team X; date]</span>) used the working dashboard. We
+introduced the scenario, asked them to think aloud, did not say where to click, and recorded any help. Classmates may not
+represent real operations leaders.</p>
+<ul>
+<li><b>Task 1.</b> "Is revenue in the second half of November unusually low? Which VIP segment lost the most revenue compared with
+the two weeks before?" Success: yes, about -8% and the latest week is below the usual range; VIP3 (about -21%).</li>
+<li><b>Task 2.</b> "Your team can investigate only one VIP segment and one channel this week. Which would you choose, and what
+supports it?" Success: VIP3 or VIP4 in Main, noting that part of Main's fall moved to Festival.</li>
+</ul>
+<table>
+<tr><th style="width:9%">Tester / task</th><th>What they did or said</th><th style="width:16%">Outcome</th><th style="width:16%">Help given</th></tr>
+<tr><td>P1 / T1</td><td><span class="todo">[observation]</span></td><td><span class="todo">[alone / with help / not completed]</span></td><td><span class="todo">[none / hint]</span></td></tr>
+<tr><td>P1 / T2</td><td><span class="todo">[observation]</span></td><td><span class="todo"></span></td><td><span class="todo"></span></td></tr>
+<tr><td>P2 / T1</td><td><span class="todo">[observation]</span></td><td><span class="todo"></span></td><td><span class="todo"></span></td></tr>
+<tr><td>P2 / T2</td><td><span class="todo">[observation]</span></td><td><span class="todo"></span></td><td><span class="todo"></span></td></tr>
+</table>
+<table>
+<tr><th>We noticed</th><th>This may be because</th><th>Change or keep (why)</th><th>Recheck</th></tr>
+<tr><td><span class="todo">[finding 1]</span></td><td><span class="todo"></span></td><td><span class="todo"></span></td><td><span class="todo">[what we re-tested and result]</span></td></tr>
+<tr><td><span class="todo">[finding 2]</span></td><td><span class="todo"></span></td><td><span class="todo"></span></td><td><span class="todo"></span></td></tr>
+</table>
+
+<h3>Iterations from technical testing and review</h3>
+<table>
+<tr><th style="width:27%">Problem found</th><th>What we changed</th><th style="width:22%">Recheck</th></tr>
+<tr><td>Payout luck made weekly revenue noisy (variation about 13% of the mean), hiding the real fall.</td><td>Re-drew payouts with a constant return rate per fish type (data v2).</td><td>Weekly variation about 7%; the late-November fall is visible.</td></tr>
+<tr><td>A fall had no reference point: is -8% unusual?</td><td>Added the 12-week usual range and average to view 1.</td><td>Test checks the range against SQL.</td></tr>
+<tr><td>Team review: a first-time viewer had to learn GGR vs wagering, a measure switch, four KPI cards and a separate summary panel, and work out each chart's answer.</td><td>One measure, "revenue", defined in the page header; three KPI cards; view 4 counts bets; each chart title now states its answer; a "how to read" note under each chart; one small callback per view.</td><td><span class="todo">[outside testers' result]</span></td></tr>
+<tr><td>AI walk-through before real testing (an AI agent told to act as a first-time user, using only the page): KPI cards did not change with the VIP filter and looked broken; "click a cell" did not say only the VIP row is selected; "View 1 - Gary" read as a user profile; the data range was unknown.</td><td>Note "These numbers always cover all VIP segments" under the headline numbers; notes say a click selects the VIP segment (whole row); "View 1 · built by Gary" label above each chart; "Data available: 04 Jun - 30 Nov 2026" under the date picker.</td><td>Not a substitute for the two human testers; <span class="todo">[check whether they still stumble here]</span></td></tr>
+<tr><td>Clicking a heatmap cell crashed the selection callback (cell data not sent).</td><td>Read the segment from the clicked cell's axis label instead.</td><td>Clicked cells in the browser; focus updates.</td></tr>
+<tr><td>% change for the new Festival channel would divide by zero.</td><td>Heatmap uses absolute change; % shows "n/a" when the previous value is 0.</td><td>Test: Festival before launch.</td></tr>
+</table>
+
+<h2>5. AI use</h2>
+<p><b>Tools and modes.</b> Claude Code (Claude Opus, agent mode in the Claude desktop app) generated the cleaned database script,
+the dashboard code, the tests and a first draft of this guide. The original synthetic database was also generated with AI.
+<span class="todo">[add any other tools members used, e.g. ChatGPT for individual changes]</span></p>
+<p><b>Representative instructions.</b></p>
+<ul>
+<li>"Build a Dash dashboard for the operations team leader that helps decide which VIP segment and channel to investigate
+first; one view per member, using a SQL join on the SQLite database, with consistent metrics and a shared period control."</li>
+<li>"Write tests that compare values shown in each view with independent SQL queries, including boundary, empty and
+consistency cases."</li>
+</ul>
+<p><b>How we inspected and tested the output.</b> We profiled the data with SQL before choosing the decision; checked every
+displayed metric against independent SQL (Section 3 and <code>docs/value_checks.md</code>); ran the 21 automated tests; and used every
+control in the browser. This found real defects that we fixed: the heatmap click crash, the noisy payouts in the generated data,
+and a reference band drawn over weeks that were not part of the reference period. One AI-written test was itself wrong (it
+grouped by day instead of by week); the failing result was investigated and the expected-value query corrected.</p>
+<p><b>What we accepted or changed.</b> <span class="todo">[Each member: the meaningful change they made to their own view and why,
+e.g. "Lucas added a 7-day rolling option after testers found daily lines noisy". Also note any AI suggestion the team rejected.]</span></p>
+
+</body></html>
